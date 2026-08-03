@@ -161,9 +161,9 @@ function CsvMapping({ onImportComplete, onCancel }) {
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm text-slate-800">
-      <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-        <FileSpreadsheet className="text-indigo-600 h-6 w-6" />
+    <div className="bg-white border border-black rounded-xl p-6 shadow-sm text-black">
+      <h3 className="text-xl font-bold text-black mb-6 flex items-center gap-2">
+        <FileSpreadsheet className="text-black h-6 w-6" />
         Import Brew Log Spreadsheets
       </h3>
 
@@ -174,13 +174,13 @@ function CsvMapping({ onImportComplete, onCancel }) {
           onDragOver={handleDrag}
           onDragLeave={handleDrag}
           onDrop={handleDrop}
-          className={`border-2 border-dashed rounded-xl p-12 text-center transition flex flex-col items-center justify-center cursor-pointer ${dragActive ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-350 hover:border-slate-400 bg-slate-50'}`}
+          className={`border-2 border-dashed rounded-xl p-12 text-center transition flex flex-col items-center justify-center cursor-pointer ${dragActive ? 'border-black bg-zinc-50' : 'border-zinc-300 hover:border-black bg-zinc-50/50'}`}
         >
-          <Upload className="h-12 w-12 text-slate-400 mb-4" />
-          <p className="text-slate-800 font-semibold mb-2">Drag & Drop your Brew Log (.csv or .xlsx)</p>
-          <p className="text-slate-500 text-xs mb-6">Standard excel workbooks and text CSV formats are supported</p>
+          <Upload className="h-12 w-12 text-zinc-400 mb-4" />
+          <p className="text-black font-semibold mb-2">Drag & Drop your Brew Log (.csv or .xlsx)</p>
+          <p className="text-zinc-500 text-xs mb-6">Standard excel workbooks and text CSV formats are supported</p>
 
-          <label className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-lg font-bold text-sm cursor-pointer transition shadow-sm">
+          <label className="bg-black hover:bg-zinc-800 text-white px-6 py-2.5 rounded-lg font-bold text-sm cursor-pointer transition">
             Browse Files
             <input type="file" accept=".csv, .xlsx, .xls" onChange={handleFileChange} className="hidden" />
           </label>
@@ -243,7 +243,7 @@ function CsvMapping({ onImportComplete, onCancel }) {
                     <select
                       value={mappings[header] || ''}
                       onChange={(e) => handleMappingChange(header, e.target.value)}
-                      className="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition"
+                      className="w-full max-w-xs bg-zinc-50 border border-zinc-200 rounded-lg py-1.5 px-3 text-xs text-black focus:outline-none focus:border-black focus:bg-white transition"
                     >
                       <option value="">-- Skip Column --</option>
                       {TARGET_FIELDS.map((t, tIdx) => (
@@ -251,7 +251,7 @@ function CsvMapping({ onImportComplete, onCancel }) {
                       ))}
                     </select>
                     {mappings[header] && (
-                      <span className="bg-emerald-50 text-emerald-600 rounded-full p-1 border border-emerald-250" title="Mapped">
+                      <span className="bg-zinc-100 text-black rounded-full p-1 border border-black" title="Mapped">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                     )}
@@ -262,16 +262,16 @@ function CsvMapping({ onImportComplete, onCancel }) {
           </div>
 
           {/* Actions */}
-          <div className="flex justify-between border-t border-slate-200 pt-6">
+          <div className="flex justify-between border-t border-zinc-200 pt-6">
             <button
               onClick={onCancel}
-              className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-2.5 rounded-lg text-sm font-semibold transition"
+              className="bg-zinc-200 hover:bg-zinc-300 text-black px-6 py-2.5 rounded-lg text-sm font-semibold transition"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirmImport}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-2.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/10"
+              className="bg-black hover:bg-zinc-800 text-white border border-black px-8 py-2.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5"
             >
               Confirm & Import Batches
               <ArrowRight className="h-4 w-4" />

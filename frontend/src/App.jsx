@@ -324,24 +324,24 @@ function App() {
   const showShell = view !== 'landing' && view !== 'onboarding';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-black flex flex-col font-sans">
 
       {showShell ? (
         <div className="flex flex-1 overflow-hidden">
 
           {/* Sidebar Navigation */}
-          <aside className="hidden md:flex flex-col w-64 bg-slate-900 border-r border-slate-800 shrink-0 text-white">
+          <aside className="hidden md:flex flex-col w-64 bg-white border-r border-black shrink-0 text-black">
             {/* Logo */}
-            <div className="h-16 flex items-center px-6 border-b border-slate-800 gap-2">
-              <div className="h-8 w-8 rounded bg-indigo-600 flex items-center justify-center font-bold text-white text-lg">B</div>
-              <span className="font-bold text-lg tracking-wide text-white">BrewFile</span>
+            <div className="h-16 flex items-center px-6 border-b border-black gap-2">
+              <div className="h-8 w-8 rounded-none bg-black flex items-center justify-center font-bold text-white text-lg">B</div>
+              <span className="font-bold text-lg tracking-wide text-black">BrewFile</span>
             </div>
 
             {/* Nav links */}
             <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
               <button
                 onClick={() => setView('dashboard')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'dashboard' || view === 'csv-upload' || view === 'qb-connect' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-none text-sm font-bold transition border ${view === 'dashboard' || view === 'csv-upload' || view === 'qb-connect' ? 'bg-black text-white border-black' : 'text-neutral-500 hover:bg-neutral-100 hover:text-black border-transparent'}`}
               >
                 <LayoutDashboard className="h-5 w-5" />
                 Dashboard
@@ -349,7 +349,7 @@ function App() {
 
               <button
                 onClick={() => setView('validation')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'validation' || view === 'ttb-preview' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-none text-sm font-bold transition border ${view === 'validation' || view === 'ttb-preview' ? 'bg-black text-white border-black' : 'text-neutral-500 hover:bg-neutral-100 hover:text-black border-transparent'}`}
               >
                 <FileCheck className="h-5 w-5" />
                 Compliance Report
@@ -357,7 +357,7 @@ function App() {
 
               <button
                 onClick={() => setView('history')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'history' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-none text-sm font-bold transition border ${view === 'history' ? 'bg-black text-white border-black' : 'text-neutral-500 hover:bg-neutral-100 hover:text-black border-transparent'}`}
               >
                 <History className="h-5 w-5" />
                 Filing History
@@ -365,7 +365,7 @@ function App() {
 
               <button
                 onClick={() => setView('settings')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'settings' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-none text-sm font-bold transition border ${view === 'settings' ? 'bg-black text-white border-black' : 'text-neutral-500 hover:bg-neutral-100 hover:text-black border-transparent'}`}
               >
                 <SettingsIcon className="h-5 w-5" />
                 Settings & Profile
@@ -373,10 +373,10 @@ function App() {
             </nav>
 
             {/* Quick backup button */}
-            <div className="p-4 border-t border-slate-800 space-y-2">
+            <div className="p-4 border-t border-black space-y-2">
               <button
                 onClick={handleExportCsvBackup}
-                className="w-full bg-slate-800 hover:bg-slate-750 text-slate-200 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition border border-slate-700"
+                className="w-full bg-white hover:bg-neutral-100 text-black py-2 rounded-none text-xs font-bold transition border border-black"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV Backup
@@ -384,7 +384,7 @@ function App() {
 
               <button
                 onClick={() => { setUserId(null); setView('landing'); }}
-                className="w-full text-slate-500 hover:text-rose-450 py-1.5 text-center text-xs transition flex items-center justify-center gap-1.5"
+                className="w-full text-neutral-400 hover:text-black py-1.5 text-center text-xs transition flex items-center justify-center gap-1.5 font-bold uppercase"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign Out
@@ -393,23 +393,23 @@ function App() {
           </aside>
 
           {/* Main Content Area */}
-          <div className="flex-1 flex flex-col overflow-hidden bg-slate-50">
+          <div className="flex-1 flex flex-col overflow-hidden bg-white">
             {/* Top Bar Header */}
-            <header className="h-16 border-b border-slate-200 flex items-center justify-between px-6 bg-white shrink-0 shadow-sm">
+            <header className="h-16 border-b border-black flex items-center justify-between px-6 bg-white shrink-0">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden text-slate-500 hover:text-slate-800"
+                className="md:hidden text-black hover:bg-neutral-100 p-1"
               >
                 <Menu className="h-6 w-6" />
               </button>
 
               <div className="flex items-center gap-4 ml-auto">
                 {user && (
-                  <div className="flex items-center gap-2 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200 text-xs">
-                    <UserCheck className="h-4 w-4 text-indigo-600" />
-                    <span className="font-semibold text-slate-800">{user.email}</span>
-                    <span className="text-slate-300">|</span>
-                    <span className="text-indigo-600 uppercase font-black tracking-wider text-[9px]">{user.plan_type} Tier</span>
+                  <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-none border border-black text-xs font-bold">
+                    <UserCheck className="h-4 w-4 text-black" />
+                    <span>{user.email}</span>
+                    <span className="text-neutral-300">|</span>
+                    <span className="text-black uppercase font-black tracking-wider text-[9px]">{user.plan_type} Tier</span>
                   </div>
                 )}
               </div>

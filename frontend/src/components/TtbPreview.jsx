@@ -26,7 +26,7 @@ function TtbPreview({ brewery, batches, reportPeriod, onBack, onDownloadPdf }) {
         </button>
         <button
           onClick={onDownloadPdf}
-          className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-1.5 transition shadow-lg shadow-amber-500/10"
+          className="bg-black text-white hover:bg-zinc-800 border border-black px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-1.5 transition"
         >
           <Download className="h-4 w-4" />
           Download PDF Report
@@ -40,7 +40,7 @@ function TtbPreview({ brewery, batches, reportPeriod, onBack, onDownloadPdf }) {
         <div className="border-b-4 border-slate-900 pb-4 text-center">
           <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500">Official Federal Compliance Copy</span>
           <h2 className="text-xl font-extrabold tracking-tight mt-1 uppercase">Alcohol and Tobacco Tax and Trade Bureau (TTB)</h2>
-          <h1 className="text-2xl font-black text-amber-600 mt-1">BREWERY REPORT OF OPERATIONS</h1>
+          <h1 className="text-2xl font-black text-black mt-1">BREWERY REPORT OF OPERATIONS</h1>
           <p className="text-xs font-semibold text-slate-600">Form {formType} {formType === '5130.26' ? '(Under 10,000 Barrels)' : '(Standard Operations)'}</p>
         </div>
 
@@ -167,8 +167,8 @@ function TtbPreview({ brewery, batches, reportPeriod, onBack, onDownloadPdf }) {
         </div>
 
         {/* Audit Trail Appendix (Section 8 Specification) */}
-        <div className="mt-8 border border-dashed border-slate-300 p-4 bg-amber-500/5 rounded-lg text-xs">
-          <span className="font-bold text-amber-800 uppercase text-[9px] tracking-wider flex items-center gap-1.5 mb-2">
+        <div className="mt-8 border border-dashed border-zinc-300 p-4 bg-zinc-50 rounded-lg text-xs">
+          <span className="font-bold text-zinc-800 uppercase text-[9px] tracking-wider flex items-center gap-1.5 mb-2">
             <ShieldCheck className="h-4 w-4" /> Appendix: Data Source Reference (Audit Trail)
           </span>
           <p className="text-slate-600 mb-2 leading-relaxed">
