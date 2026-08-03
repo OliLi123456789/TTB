@@ -161,9 +161,9 @@ function CsvMapping({ onImportComplete, onCancel }) {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
-      <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-        <FileSpreadsheet className="text-amber-500 h-6 w-6" />
+    <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm text-slate-800">
+      <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <FileSpreadsheet className="text-indigo-600 h-6 w-6" />
         Import Brew Log Spreadsheets
       </h3>
 
@@ -174,13 +174,13 @@ function CsvMapping({ onImportComplete, onCancel }) {
           onDragOver={handleDrag}
           onDragLeave={handleDrag}
           onDrop={handleDrop}
-          className={`border-2 border-dashed rounded-xl p-12 text-center transition flex flex-col items-center justify-center cursor-pointer ${dragActive ? 'border-amber-500 bg-amber-500/5' : 'border-slate-700 hover:border-slate-650 bg-slate-950/40'}`}
+          className={`border-2 border-dashed rounded-xl p-12 text-center transition flex flex-col items-center justify-center cursor-pointer ${dragActive ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-350 hover:border-slate-400 bg-slate-50'}`}
         >
-          <Upload className="h-12 w-12 text-slate-500 mb-4" />
-          <p className="text-slate-200 font-semibold mb-2">Drag & Drop your Brew Log (.csv or .xlsx)</p>
+          <Upload className="h-12 w-12 text-slate-400 mb-4" />
+          <p className="text-slate-800 font-semibold mb-2">Drag & Drop your Brew Log (.csv or .xlsx)</p>
           <p className="text-slate-500 text-xs mb-6">Standard excel workbooks and text CSV formats are supported</p>
 
-          <label className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-lg font-bold text-sm cursor-pointer transition">
+          <label className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-lg font-bold text-sm cursor-pointer transition shadow-sm">
             Browse Files
             <input type="file" accept=".csv, .xlsx, .xls" onChange={handleFileChange} className="hidden" />
           </label>
@@ -189,14 +189,14 @@ function CsvMapping({ onImportComplete, onCancel }) {
         // Mapping Screen
         <div className="space-y-8 animate-fade-in">
           {/* File Upload Summary */}
-          <div className="bg-slate-950 p-4 rounded-lg flex justify-between items-center border border-slate-800">
+          <div className="bg-slate-50 p-4 rounded-lg flex justify-between items-center border border-slate-200">
             <div>
-              <p className="text-sm font-bold text-slate-200">File loaded successfully</p>
-              <p className="text-xs text-slate-400">{fileData.length} rows, {headers.length} columns detected</p>
+              <p className="text-sm font-bold text-slate-800">File loaded successfully</p>
+              <p className="text-xs text-slate-500">{fileData.length} rows, {headers.length} columns detected</p>
             </div>
             <button
               onClick={() => { setFileData(null); setHeaders([]); setMappings({}); }}
-              className="text-xs bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded transition"
+              className="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-1.5 rounded transition font-semibold"
             >
               Choose different file
             </button>
@@ -207,14 +207,14 @@ function CsvMapping({ onImportComplete, onCancel }) {
             <span className="text-xs text-slate-400 font-bold tracking-wider block mb-3 uppercase flex items-center gap-1.5">
               <TableIcon className="h-4 w-4" /> Raw Data Preview (First 5 Rows)
             </span>
-            <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[220px]">
-              <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-950 text-slate-400 border-b border-slate-800 font-bold">
+            <div className="overflow-x-auto border border-slate-200 rounded-lg max-h-[220px]">
+              <table className="w-full text-left text-xs text-slate-600">
+                <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-bold">
                   <tr>
                     {headers.map((h, i) => <th key={i} className="px-4 py-2.5">{h}</th>)}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 bg-slate-900/40">
+                <tbody className="divide-y divide-slate-100 bg-white">
                   {previewRows.map((row, rIdx) => (
                     <tr key={rIdx}>
                       {headers.map((h, hIdx) => <td key={hIdx} className="px-4 py-2.5">{row[h] !== undefined ? String(row[h]) : ''}</td>)}
@@ -230,20 +230,20 @@ function CsvMapping({ onImportComplete, onCancel }) {
             <span className="text-xs text-slate-400 font-bold tracking-wider block mb-4 uppercase">
               Map Columns to TTB Report Fields
             </span>
-            <div className="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden divide-y divide-slate-850">
-              <div className="grid grid-cols-2 bg-slate-900 px-6 py-3 text-xs font-bold text-slate-400">
+            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden divide-y divide-slate-100 shadow-sm">
+              <div className="grid grid-cols-2 bg-slate-50 px-6 py-3 text-xs font-bold text-slate-500 border-b border-slate-200">
                 <span>Spreadsheet Column Header</span>
                 <span>System Field Mapping</span>
               </div>
 
               {headers.map((header, idx) => (
                 <div key={idx} className="grid grid-cols-2 items-center px-6 py-4 gap-4">
-                  <span className="text-sm font-semibold text-slate-100 truncate">{header}</span>
+                  <span className="text-sm font-semibold text-slate-800 truncate">{header}</span>
                   <div className="flex items-center gap-2">
                     <select
                       value={mappings[header] || ''}
                       onChange={(e) => handleMappingChange(header, e.target.value)}
-                      className="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-lg py-1.5 px-3 text-xs text-white focus:outline-none focus:border-amber-500"
+                      className="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition"
                     >
                       <option value="">-- Skip Column --</option>
                       {TARGET_FIELDS.map((t, tIdx) => (
@@ -251,7 +251,7 @@ function CsvMapping({ onImportComplete, onCancel }) {
                       ))}
                     </select>
                     {mappings[header] && (
-                      <span className="bg-emerald-500/10 text-emerald-500 rounded-full p-1 border border-emerald-500/20" title="Mapped">
+                      <span className="bg-emerald-50 text-emerald-600 rounded-full p-1 border border-emerald-250" title="Mapped">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                     )}
@@ -262,16 +262,16 @@ function CsvMapping({ onImportComplete, onCancel }) {
           </div>
 
           {/* Actions */}
-          <div className="flex justify-between border-t border-slate-800/80 pt-6">
+          <div className="flex justify-between border-t border-slate-200 pt-6">
             <button
               onClick={onCancel}
-              className="bg-slate-800 hover:bg-slate-750 text-slate-200 px-6 py-2.5 rounded-lg text-sm font-semibold transition"
+              className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-2.5 rounded-lg text-sm font-semibold transition"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirmImport}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-2.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 shadow-lg shadow-amber-500/20"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-2.5 rounded-lg text-sm font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/10"
             >
               Confirm & Import Batches
               <ArrowRight className="h-4 w-4" />

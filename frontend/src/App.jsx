@@ -324,16 +324,16 @@ function App() {
   const showShell = view !== 'landing' && view !== 'onboarding';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
 
       {showShell ? (
         <div className="flex flex-1 overflow-hidden">
 
           {/* Sidebar Navigation */}
-          <aside className="hidden md:flex flex-col w-64 bg-slate-900 border-r border-slate-800 shrink-0">
+          <aside className="hidden md:flex flex-col w-64 bg-slate-900 border-r border-slate-800 shrink-0 text-white">
             {/* Logo */}
             <div className="h-16 flex items-center px-6 border-b border-slate-800 gap-2">
-              <div className="h-8 w-8 rounded bg-amber-500 flex items-center justify-center font-bold text-slate-900 text-lg">B</div>
+              <div className="h-8 w-8 rounded bg-indigo-600 flex items-center justify-center font-bold text-white text-lg">B</div>
               <span className="font-bold text-lg tracking-wide text-white">BrewFile</span>
             </div>
 
@@ -341,7 +341,7 @@ function App() {
             <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
               <button
                 onClick={() => setView('dashboard')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'dashboard' || view === 'csv-upload' || view === 'qb-connect' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'dashboard' || view === 'csv-upload' || view === 'qb-connect' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
               >
                 <LayoutDashboard className="h-5 w-5" />
                 Dashboard
@@ -349,7 +349,7 @@ function App() {
 
               <button
                 onClick={() => setView('validation')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'validation' || view === 'ttb-preview' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'validation' || view === 'ttb-preview' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
               >
                 <FileCheck className="h-5 w-5" />
                 Compliance Report
@@ -357,7 +357,7 @@ function App() {
 
               <button
                 onClick={() => setView('history')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'history' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'history' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
               >
                 <History className="h-5 w-5" />
                 Filing History
@@ -365,7 +365,7 @@ function App() {
 
               <button
                 onClick={() => setView('settings')}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'settings' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${view === 'settings' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
               >
                 <SettingsIcon className="h-5 w-5" />
                 Settings & Profile
@@ -384,7 +384,7 @@ function App() {
 
               <button
                 onClick={() => { setUserId(null); setView('landing'); }}
-                className="w-full text-slate-500 hover:text-rose-400 py-1.5 text-center text-xs transition flex items-center justify-center gap-1.5"
+                className="w-full text-slate-500 hover:text-rose-450 py-1.5 text-center text-xs transition flex items-center justify-center gap-1.5"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign Out
@@ -393,23 +393,23 @@ function App() {
           </aside>
 
           {/* Main Content Area */}
-          <div className="flex-1 flex flex-col overflow-hidden bg-slate-950">
+          <div className="flex-1 flex flex-col overflow-hidden bg-slate-50">
             {/* Top Bar Header */}
-            <header className="h-16 border-b border-slate-800 flex items-center justify-between px-6 bg-slate-900/40 shrink-0">
+            <header className="h-16 border-b border-slate-200 flex items-center justify-between px-6 bg-white shrink-0 shadow-sm">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden text-slate-400 hover:text-white"
+                className="md:hidden text-slate-500 hover:text-slate-800"
               >
                 <Menu className="h-6 w-6" />
               </button>
 
               <div className="flex items-center gap-4 ml-auto">
                 {user && (
-                  <div className="flex items-center gap-2 bg-slate-800/60 px-3.5 py-1.5 rounded-full border border-slate-700/60 text-xs">
-                    <UserCheck className="h-4 w-4 text-emerald-400" />
-                    <span className="font-medium text-slate-200">{user.email}</span>
-                    <span className="text-slate-600">|</span>
-                    <span className="text-amber-500 uppercase font-black tracking-wider text-[9px]">{user.plan_type} Tier</span>
+                  <div className="flex items-center gap-2 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200 text-xs">
+                    <UserCheck className="h-4 w-4 text-indigo-600" />
+                    <span className="font-semibold text-slate-800">{user.email}</span>
+                    <span className="text-slate-300">|</span>
+                    <span className="text-indigo-600 uppercase font-black tracking-wider text-[9px]">{user.plan_type} Tier</span>
                   </div>
                 )}
               </div>
